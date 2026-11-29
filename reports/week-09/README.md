@@ -28,11 +28,11 @@ The quality plan distinguishes failed checks (QR-07 QRT-01) from checks with no 
 
 Each goal reviewed in [Threshold of Success](../../docs/threshold-of-success.md):
 
-| Goal | Status | Outcome |
-|---|---|---|
-| [TOS-01](../../docs/threshold-of-success.md) | <Achieved / Missed / Open> | <outcome or "still open"> |
-| [TOS-02](../../docs/threshold-of-success.md) | <Achieved / Missed / Open> | <outcome or "still open"> |
-| [TOS-03](../../docs/threshold-of-success.md) | <Achieved / Missed / Open> | <outcome or "still open"> |
+| Goal                                         | Status                       | Outcome                     |
+| -------------------------------------------- | ---------------------------- | --------------------------- |
+| [TOS-01](../../docs/threshold-of-success.md) | `<Achieved / Missed / Open>` | `<outcome or "still open">` |
+| [TOS-02](../../docs/threshold-of-success.md) | `<Achieved / Missed / Open>` | `<outcome or "still open">` |
+| [TOS-03](../../docs/threshold-of-success.md) | `<Achieved / Missed / Open>` | `<outcome or "still open">` |
 
 The customer accepted the increment through the three UATs. A goal whose measure the evidence settles is recorded with its `**Outcome:**` in `docs/threshold-of-success.md`; a goal whose measure lands later stays `Open`.
 
@@ -55,17 +55,17 @@ What Sprint 10 still needs:
 
 ## Contribution
 
-| Member | Contribution |
-|---|---|
-| @b4lmor | Sprint planning, meeting facilitation, release |
-| @egozhuk | Web UI, deployment, production verification |
-| @FallenChromium | UAT record, results, retrospective |
-| @m1staken | OpenCode integration, meeting notes |
+| Member          | Contribution                                   |
+| --------------- | ---------------------------------------------- |
+| @b4lmor         | Sprint planning, meeting facilitation, release |
+| @egozhuk        | Web UI, deployment, production verification    |
+| @FallenChromium | UAT record, results, retrospective             |
+| @m1staken       | OpenCode integration, meeting notes            |
 
 ## Repository evidence
 
-- Merged pull requests: <PR links>
-- Latest green link check, Markdown check, `actionlint`, and product-code CI on `main`: <run links>
+- Merged pull requests: `<PR links>`
+- Latest green link check, Markdown check, `actionlint`, and product-code CI on `main`: `<run links>`
 
 ## Deviations
 
