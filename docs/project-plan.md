@@ -103,14 +103,6 @@ Released as [v0.3.0](https://github.com/itpd-absolute-cinema/llm-module-gateway/
 
 **Planned Velocity:** 0 story points for the tasks listed in the [Sprint 07 planning draft](sprint-07-planning.md).
 
-#### REL-07
-
-<!-- markdownlint-disable MD033 -->
-<a id="sprint-08"></a>
-<a id="sprint-08-end-to-end-verification-provisional"></a>
-<a id="sprint-08--end-to-end-verification-provisional"></a>
-<!-- markdownlint-enable MD033 -->
-
 ### SPRINT-08 – Usability Results And Configuration Review
 
 **Goal:** Run the UT-01 sessions, record the results and their triage, evaluate the project's configuration against the goals it serves, and cut REL-08 with the fix the sprint lands.
@@ -127,9 +119,13 @@ Released as [v0.3.0](https://github.com/itpd-absolute-cinema/llm-module-gateway/
 
 ### SPRINT-09 – Final State And Presentation
 
-**Goal:** Provisional – deliver the final repository state, the 7-minute deck, and the reflection; close the remaining backlog items the team commits to.
+**Goal:** Deliver the final repository state, the 7-minute deck, and the reflection; close the remaining backlog items the team commits to. Run UATs with the customer.
 
 **Due:** 2026-11-28
+
+**Planned Velocity:** 3
+
+**Actual Velocity:** 3
 
 ## Progress Monitoring
 
@@ -158,4 +154,4 @@ Released as [v0.3.0](https://github.com/itpd-absolute-cinema/llm-module-gateway/
 | [QR-02](quality-requirements/qr/QR-02.md) | [QRT-01](quality-requirements/qr/QR-02.md#qrt-01) | Not Run | SPRINT-06 | SPRINT-06 | (link to scripted test log) |
 | [QR-03](quality-requirements/qr/QR-03.md) | [QRT-01](quality-requirements/qr/QR-03.md#qrt-01) | Passes | SPRINT-05 | SPRINT-05 | [CI run](https://github.com/itpd-absolute-cinema/llm-module-gateway/actions/runs/41233035303/job/124630988065?pr=72) |
 | [QR-04](quality-requirements/qr/QR-04.md) | [QRT-01](quality-requirements/qr/QR-04.md#qrt-01) | Passes | SPRINT-05 | SPRINT-05 | [CI run](https://github.com/itpd-absolute-cinema/llm-module-gateway/actions/runs/41233035303/job/124630988065?pr=72) |
-| [QR-07](quality-requirements/qr/QR-07.md) | [QRT-01](quality-requirements/qr/QR-07.md#qrt-01) | Not verified | None | [SPRINT-08](#sprint-08) | None |
+| [QR-07](quality-requirements/qr/QR-07.md) | [QRT-01](quality-requirements/qr/QR-07.md#qrt-01) | Not verified | None | [SPRINT-08](#sprint-08--usability-results-and-configuration-review) | None |
