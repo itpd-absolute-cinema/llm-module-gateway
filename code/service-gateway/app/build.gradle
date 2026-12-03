@@ -55,10 +55,11 @@ tasks.named('bootJar') {
 tasks.register('dockerBuild', Exec) {
     group = 'build'
     description = 'Builds the gateway Docker image'
-    dependsOn 'bootJar'
     commandLine 'docker', 'build',
+            '-f', 'app/Dockerfile',
             '-t', "itpd/llm-gateway:${version}",
-            '-t', 'itpd/llm-gateway:latest', '.'
+            '-t', 'itpd/llm-gateway:latest', rootProject.projectDir
+    workingDir rootProject.projectDir
 }
 
 tasks.named('test') {

@@ -32,16 +32,23 @@ public class OpenAIClient implements LlmClient {
     private final RestClient restClient;
     private final HttpClient http;
     private final String baseUrl;
+    private final String apiKey;
     private final JsonMapper mapper;
 
     public OpenAIClient(
             RestClient.Builder restClientBuilder,
             JsonMapper mapper,
-            @Value("${gateway.llm.base-url:http://localhost:11434}") String baseUrl
+            @Value("${gateway.llm.base-url:https://api.openai.com}") String baseUrl,
+            @Value("${gateway.llm.api-key:}") String apiKey
     ) {
         this.baseUrl = baseUrl.endsWith("/") ? baseUrl.substring(0, baseUrl.length() - 1) : baseUrl;
+        this.apiKey = apiKey;
         this.mapper = mapper;
-        this.restClient = restClientBuilder.baseUrl(this.baseUrl).build();
+        var builder = restClientBuilder.clone().baseUrl(this.baseUrl);
+        if (!apiKey.isBlank()) {
+            builder.defaultHeaders(headers -> headers.setBearerAuth(apiKey));
+        }
+        this.restClient = builder.build();
         this.http = HttpClient.newBuilder()
                 .version(HttpClient.Version.HTTP_1_1)
                 .connectTimeout(Duration.ofSeconds(10))
@@ -66,13 +73,15 @@ public class OpenAIClient implements LlmClient {
     @Override
     public LlmStream stream(ChatRequest request) {
         try {
-            HttpRequest req = HttpRequest.newBuilder(URI.create(baseUrl + "/v1/chat/completions"))
+            var builder = HttpRequest.newBuilder(URI.create(baseUrl + "/v1/chat/completions"))
                     .timeout(HEADERS_TIMEOUT)   // до получения заголовков ответа; тело стримится без лимита
                     .header("Content-Type", "application/json")
                     .header("Accept", "text/event-stream")
-                    .POST(HttpRequest.BodyPublishers.ofString(mapper.writeValueAsString(request)))
-                    .build();
-            HttpResponse<java.io.InputStream> resp = http.send(req, HttpResponse.BodyHandlers.ofInputStream());
+                    .POST(HttpRequest.BodyPublishers.ofString(mapper.writeValueAsString(request)));
+            if (!apiKey.isBlank()) {
+                builder.header("Authorization", "Bearer " + apiKey);
+            }
+            HttpResponse<java.io.InputStream> resp = http.send(builder.build(), HttpResponse.BodyHandlers.ofInputStream());
             if (resp.statusCode() >= 400) {
                 try (var body = resp.body()) {
                     body.readNBytes(0);

@@ -4,7 +4,8 @@ gateway:
   plugin-manager-timeout: 120s
   llm:
     provider: ${LLM_PROVIDER:stub}
-    base-url: ${LLM_URL}
+    base-url: ${LLM_URL:https://api.openai.com}
+    api-key: ${OPENAI_API_KEY:}
   admin:
     # origin веб-админки для CORS на /admin/**, через запятую; пусто = CORS выключен
     cors-origins: ${ADMIN_ORIGIN:}
@@ -46,7 +47,7 @@ management:
   endpoints:
     web:
       exposure:
-        include: openapi, swagger-ui, prometheus
+        include: health, openapi, swagger-ui, prometheus
 
 springdoc:
   use-management-port: true
