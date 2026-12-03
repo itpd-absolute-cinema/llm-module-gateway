@@ -61,6 +61,6 @@ Index of the customer's acceptance tests. Each test is a customer journey that t
 
 | UAT | Sprint | Date | Runner | Reviewed build | Result | Evidence | Decision |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| UAT-01 | SPRINT-09 | 27.11.2026 | Customer | `<build>` | `<Pass / Fail / Not run>` | [meeting report](../reports/week-09/meeting-report.md#user-acceptance-tests) | DEC-13 |
-| UAT-02 | SPRINT-09 | 27.11.2026 | Customer | `<build>` | `<Pass / Fail / Not run>` | [meeting report](../reports/week-09/meeting-report.md#user-acceptance-tests) | DEC-14 |
-| UAT-03 | SPRINT-09 | 27.11.2026 | Customer | `<build>` | `<Pass / Fail / Not run>` | [meeting report](../reports/week-09/meeting-report.md#user-acceptance-tests) | DEC-15 |
+| UAT-01 | SPRINT-09 | 27.11.2026 | Customer | `<build>` | `<Pass / Fail / Not run>` | [meeting report](https://github.com/itpd-absolute-cinema/llm-module-gateway/blob/main/reports/week-09/meeting-report.md#user-acceptance-tests) | DEC-13 |
+| UAT-02 | SPRINT-09 | 27.11.2026 | Customer | `<build>` | `<Pass / Fail / Not run>` | [meeting report](https://github.com/itpd-absolute-cinema/llm-module-gateway/blob/main/reports/week-09/meeting-report.md#user-acceptance-tests) | DEC-14 |
+| UAT-03 | SPRINT-09 | 27.11.2026 | Customer | `<build>` | `<Pass / Fail / Not run>` | [meeting report](https://github.com/itpd-absolute-cinema/llm-module-gateway/blob/main/reports/week-09/meeting-report.md#user-acceptance-tests) | DEC-15 |

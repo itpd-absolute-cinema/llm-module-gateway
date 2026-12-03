@@ -30,11 +30,11 @@ Rows from [Week 8 open questions](../week-08/meeting-report.md#open-questions).
 
 The customer ran the three UATs on the production instance and judged each one.
 
-| UAT                                               | Runner   | Result | Notes                                                                                                                                                   | DEC        |
-| ------------------------------------------------- | -------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
-| [UAT-01](../docs/user-acceptance-tests.md#uat-01) | Customer | Pass   | The customer created a plugin and configured it in the plugin chain; the plugin appeared enabled and in the chain position the customer chose.          | `DEC-<nn>` |
-| [UAT-02](../docs/user-acceptance-tests.md#uat-02) | Customer | Pass   | The customer created a user; the new user appeared in the users list with the access the customer set.                                                  | `DEC-<nn>` |
-| [UAT-03](../docs/user-acceptance-tests.md#uat-03) | Customer | Pass   | The customer followed the setup instructions the DevOps engineer provided, configured OpenCode, signed in, and received a response through the gateway. | `DEC-<nn>` |
+| UAT | Runner | Result | Notes | DEC |
+| --- | --- | --- | --- | --- |
+| [UAT-01](../../docs/user-acceptance-tests.md#uat-01) | Customer | Pass | The customer created a plugin and configured it in the plugin chain; the plugin appeared enabled and in the chain position the customer chose. | `DEC-<nn>` |
+| [UAT-02](../../docs/user-acceptance-tests.md#uat-02) | Customer | Pass | The customer created a user; the new user appeared in the users list with the access the customer set. | `DEC-<nn>` |
+| [UAT-03](../../docs/user-acceptance-tests.md#uat-03) | Customer | Pass | The customer followed the setup instructions the DevOps engineer provided, configured OpenCode, signed in, and received a response through the gateway. | `DEC-<nn>` |
 
 ## Summary
 
