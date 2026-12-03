@@ -103,6 +103,11 @@ Released as [v0.3.0](https://github.com/itpd-absolute-cinema/llm-module-gateway/
 
 **Planned Velocity:** 0 story points for the tasks listed in the [Sprint 07 planning draft](sprint-07-planning.md).
 
+<!-- markdownlint-disable MD033 -->
+<a id="sprint-08"></a>
+<a id="sprint-08--usability-results-and-configuration-review"></a>
+<!-- markdownlint-enable MD033 -->
+
 ### SPRINT-08 – Usability Results And Configuration Review
 
 **Goal:** Run the UT-01 sessions, record the results and their triage, evaluate the project's configuration against the goals it serves, and cut REL-08 with the fix the sprint lands.
