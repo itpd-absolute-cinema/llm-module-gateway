@@ -67,7 +67,7 @@ services:
       ADMIN_UI_PUBLIC_URL: ${ADMIN_UI_PUBLIC_URL:-http://localhost:8092}
       KEYCLOAK_ADMIN_CLIENT_SECRET: ${KEYCLOAK_ADMIN_CLIENT_SECRET:-dev-secret-change-me}
     ports:
-      - "127.0.0.1:${KEYCLOAK_PORT:-8091}:8080"
+      - "${BIND_ADDRESS:-127.0.0.1}:${KEYCLOAK_PORT:-8091}:8080"
     healthcheck:
       test:
         - CMD
@@ -130,7 +130,7 @@ services:
       GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
       GF_USERS_ALLOW_SIGN_UP: "false"
     ports:
-      - "127.0.0.1:${GRAFANA_PORT:-3000}:3000"
+      - "${BIND_ADDRESS:-127.0.0.1}:${GRAFANA_PORT:-3000}:3000"
     volumes:
       - grafana-data:/var/lib/grafana
       - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
