@@ -54,6 +54,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A staging-only study CLI that records gateway-call outcomes without request bodies or credentials, with offline checks for its logging and probe behavior.
 - Publishing a GitHub release builds all three application images with the release's Git tag, usable as `IMAGE_TAG`; release builds do not overwrite `latest` from `main`.
 
+### Fixed
+
+- Gateway Prometheus metrics are available at `/actuator/prometheus` on the internal management port for the configured scrape job.
+
 ## [0.6.0] - 2026-11-08
 
 ### Added

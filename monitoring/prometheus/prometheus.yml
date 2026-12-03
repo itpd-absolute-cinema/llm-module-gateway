@@ -9,7 +9,7 @@ scrape_configs:
     static_configs:
       - targets: ["plugin-manager:8000"]
 
-  # Сам шлюз: JVM, HTTP-сервер (management-порт). Нужна зависимость micrometer-registry-prometheus
+  # Сам шлюз: JVM, HTTP-сервер (management-порт).
   - job_name: gateway
     metrics_path: /actuator/prometheus
     static_configs:
