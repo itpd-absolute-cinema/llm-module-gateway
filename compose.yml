@@ -2,72 +2,94 @@ services:
   mongo:
     image: mongo:8
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok || quit(1)"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
     volumes:
       - mongo-data:/data/db
 
   plugin-manager:
-    # image: ghcr.io/itpd-absolute-cinema/llm-module-gateway/plugin-manager:${IMAGE_TAG:-local}
+    image: ghcr.io/itpd-absolute-cinema/llm-module-gateway/plugin-manager:${IMAGE_TAG:-local}
     build: ./code/plugin-manager
     restart: unless-stopped
     environment:
       PLUGINS_DIR: /data/plugins
-      PLUGIN_TIMEOUT_SECONDS: ${PLUGIN_TIMEOUT_SECONDS:-5}   # лимит времени плагина по умолчанию; для одного плагина — options.timeout_seconds
-      PLUGIN_WORKERS: ${PLUGIN_WORKERS:-4}                   # сколько вызовов плагинов выполняется одновременно
-    
+      PLUGIN_TIMEOUT_SECONDS: ${PLUGIN_TIMEOUT_SECONDS:-5}
+      PLUGIN_WORKERS: ${PLUGIN_WORKERS:-4}
     volumes:
       - plugins:/data/plugins:ro
 
   gateway:
-    # image: ghcr.io/itpd-absolute-cinema/llm-module-gateway/service-gateway:${IMAGE_TAG:-local}
-    build: ./code/service-gateway/app
+    image: ghcr.io/itpd-absolute-cinema/llm-module-gateway/service-gateway:${IMAGE_TAG:-local}
+    build:
+      context: ./code/service-gateway
+      dockerfile: app/Dockerfile
     restart: unless-stopped
     depends_on:
-      - mongo
-      - plugin-manager
-      - keycloak
+      mongo:
+        condition: service_healthy
+      plugin-manager:
+        condition: service_healthy
     ports:
-      - "${GATEWAY_PORT:?set GATEWAY_PORT}:8080"
-      - "9090:9090"
+      - "${BIND_ADDRESS:-127.0.0.1}:${GATEWAY_PORT:-8080}:8080"
     environment:
       GATEWAY_PLUGINS_DIR: /data/plugins
       MONGODB_URI: mongodb://mongo:27017/gateway
       PLUGIN_MANAGER_URL: http://plugin-manager:8000
       LLM_PROVIDER: ${LLM_PROVIDER:-stub}
-      LLM_URL: ${LLM_URL}
+      LLM_URL: ${LLM_URL:-https://api.openai.com}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       LOGGING_LEVEL_RU_INNO_ITPD_GATEWAY: INFO
-      KEYCLOAK_ISSUER_URI: http://localhost:8091/realms/gateway
-      KEYCLOAK_JWK_SET_URI: http://keycloak:8080/realms/gateway/protocol/openid-connect/certs
+      KEYCLOAK_ISSUER_URI: ${KEYCLOAK_PUBLIC_URL:?set KEYCLOAK_PUBLIC_URL}/realms/${KEYCLOAK_REALM:-gateway}
+      KEYCLOAK_JWK_SET_URI: ${KEYCLOAK_BASE_URL:-${KEYCLOAK_PUBLIC_URL}}/realms/${KEYCLOAK_REALM:-gateway}/protocol/openid-connect/certs
       MODELS_CACHE_TTL: 30s
       STREAM_REJECT_WITH_RESPONSE_FILTERS: "true"
       BILLING_DEFAULT_CURRENCY: USD
-      KEYCLOAK_BASE_URL: http://keycloak:8080
-      KEYCLOAK_ADMIN_CLIENT_ID: gateway-admin-service
-      KEYCLOAK_ADMIN_CLIENT_SECRET: ${KEYCLOAK_ADMIN_CLIENT_SECRET:-dev-secret-change-me}
+      KEYCLOAK_BASE_URL: ${KEYCLOAK_BASE_URL:-${KEYCLOAK_PUBLIC_URL}}
+      KEYCLOAK_REALM: ${KEYCLOAK_REALM:-gateway}
+      KEYCLOAK_ADMIN_CLIENT_ID: ${KEYCLOAK_ADMIN_CLIENT_ID:-gateway-admin-service}
+      KEYCLOAK_ADMIN_CLIENT_SECRET: ${KEYCLOAK_ADMIN_CLIENT_SECRET:-}
     volumes:
       - plugins:/data/plugins
-    networks:
-      - default
 
   keycloak:
+    profiles: [local]
     image: quay.io/keycloak/keycloak:26.4
+    restart: unless-stopped
     command: start-dev --import-realm
     environment:
       KC_BOOTSTRAP_ADMIN_USERNAME: admin
       KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:-admin}
-      KC_HOSTNAME: http://localhost:8091
+      KC_HOSTNAME: ${KEYCLOAK_PUBLIC_URL}
+      KC_HEALTH_ENABLED: "true"
+      ADMIN_UI_PUBLIC_URL: ${ADMIN_UI_PUBLIC_URL:-http://localhost:8092}
       KEYCLOAK_ADMIN_CLIENT_SECRET: ${KEYCLOAK_ADMIN_CLIENT_SECRET:-dev-secret-change-me}
     ports:
-      - "8091:8080"
+      - "127.0.0.1:${KEYCLOAK_PORT:-8091}:8080"
+    healthcheck:
+      test:
+        - CMD
+        - bash
+        - -ec
+        - "exec 3<>/dev/tcp/127.0.0.1/9000; printf 'GET /health/ready HTTP/1.0\r\n\r\n' >&3; grep -q '200 OK' <&3"
+      interval: 10s
+      timeout: 5s
+      start_period: 60s
+      retries: 12
     volumes:
       - keycloak-data:/opt/keycloak/data
       - ./keycloak/import:/opt/keycloak/data/import:ro
 
   admin-ui:
+    image: ghcr.io/itpd-absolute-cinema/llm-module-gateway/admin-ui:${IMAGE_TAG:-local}
     build:
       context: ./code/admin-ui
     restart: unless-stopped
     depends_on:
-      - gateway
+      gateway:
+        condition: service_healthy
     environment:
       # Keycloak as seen from the user's browser (required)
       KEYCLOAK_PUBLIC_URL: ${KEYCLOAK_PUBLIC_URL:?set KEYCLOAK_PUBLIC_URL}
@@ -75,13 +97,16 @@ services:
       KEYCLOAK_CLIENT: ${KEYCLOAK_CLIENT:-ac-gateway-admin}
       # Optional: Grafana address, or a full dashboard URL (use $$ for a literal $ in compose files)
       GRAFANA_PUBLIC_URL: ${GRAFANA_PUBLIC_URL:-}
+      GATEWAY_PUBLIC_URL: ${GATEWAY_PUBLIC_URL:-}
+      OPENCODE_CLIENT_ID: ${OPENCODE_CLIENT_ID:-gateway}
       # Optional: API address (default /api) and self-hosted Pyodide for the plugin Test tab
       API_URL: ${ADMIN_UI_API_URL:-}
       PYODIDE_URL: ${PYODIDE_URL:-}
     ports:
-      - "${ADMIN_UI_PORT:-8092}:80"
-  
+      - "${BIND_ADDRESS:-127.0.0.1}:${ADMIN_UI_PORT:-8092}:80"
+
   prometheus:
+    profiles: [monitoring]
     image: prom/prometheus:v2.55.1
     restart: unless-stopped
     command:
@@ -95,6 +120,7 @@ services:
       - prometheus-data:/prometheus
 
   grafana:
+    profiles: [monitoring]
     image: grafana/grafana:11.3.0
     restart: unless-stopped
     depends_on:
@@ -104,12 +130,11 @@ services:
       GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
       GF_USERS_ALLOW_SIGN_UP: "false"
     ports:
-      - "${GRAFANA_PORT:-3000}:3000"
+      - "127.0.0.1:${GRAFANA_PORT:-3000}:3000"
     volumes:
       - grafana-data:/var/lib/grafana
       - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
       - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
-
 
 volumes:
   mongo-data:
@@ -117,7 +142,3 @@ volumes:
   keycloak-data:
   prometheus-data:
   grafana-data:
-
-networks:
-  default:
-
